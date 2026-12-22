@@ -1,0 +1,17 @@
+name: CI - Biblioteca Comunitaria
+on: [push, pull_request]
+
+jobs:
+  testes-regressao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar dependências
+        run: npm install
+      - name: Executar suíte de testes (Regressão)
+        run: npm test
